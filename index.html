@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #2b2b2b 0%, #0f0f0f 100%);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #f5f5f5;
+    overflow: hidden;
+}
+
+/* Efecto luz suave */
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    filter: blur(120px);
+}
+
+/* Carta */
+.carta {
+    position: relative;
+    max-width: 750px;
+    padding: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-weight: normal;
+    font-size: 38px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+#texto {
+    font-size: 20px;
+    line-height: 1.8;
+    min-height: 220px;
+    opacity: 0.9;
+}
+
+/* Firma */
+.firma {
+    margin-top: 40px;
+    font-style: italic;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h1>Feliz Día de San Valentín</h1>
+    <div id="texto"></div>
+    <div class="firma">— Con cariño</div>
+</div>
+
+<audio autoplay loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const mensaje = `No sé si te guste o te disguste que haga esto por ti,
+pero quería aprovechar el día para decir que valoro los momentos que compartimos y que espero compartir contigo.
+
+A pesar de todo, te deseo lo mejor,
+que encuentres mucha felicidad
+y que la vida te regale cosas bonitas.
+
+Gracias por lo que fuimos y por la amistad que tenemos ahorita, gracias por esa oportunidad, feliz san valentin, pasatela bonito.`;
+
+let i = 0;
+
+function escribir() {
+    if (i < mensaje.length) {
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 45);
+    }
+}
+
+escribir();
+</script>
+
+</body>
+</html>
